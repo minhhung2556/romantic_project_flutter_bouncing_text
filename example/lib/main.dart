@@ -1,11 +1,7 @@
 import 'package:flutter_bouncing_text/flutter_bouncing_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _kColors = [
-  Color(0xff4D4DFF),
-  Color(0xff2c85b7),
-  Color(0xff693480),
-];
+const _kColors = [Color(0xff4D4DFF), Color(0xff2c85b7), Color(0xff693480)];
 
 void main() => runApp(const MyApp());
 
@@ -50,40 +46,6 @@ class _HomeState extends State<Home> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _Title('Text Align'),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                children: [
-                  for (final align in TextAlign.values)
-                    ChoiceChip(
-                      label: Text(align.name),
-                      selected: align == _textAlign,
-                      onSelected: (_) => setState(() => _textAlign = align),
-                    ),
-                ],
-              ),
-              const _Title('Character Duration'),
-              Slider(
-                value: _characterDuration.inMilliseconds / 1000.0,
-                min: 1,
-                max: 3,
-                divisions: 10,
-                onChanged: (e) => setState(() {
-                  _characterDuration =
-                      Duration(milliseconds: (e * 1000).toInt());
-                }),
-              ),
-              const _Title('Character Delay'),
-              Slider(
-                value: _characterDelay.inMilliseconds.toDouble(),
-                min: 100,
-                max: 3000,
-                divisions: 20,
-                onChanged: (e) => setState(() {
-                  _characterDelay = Duration(milliseconds: e.toInt());
-                }),
-              ),
               for (final mode in BouncingTextModes.values) ...[
                 _Title(mode.name),
                 Container(
@@ -111,6 +73,41 @@ class _HomeState extends State<Home> {
                 ),
                 const SizedBox(height: 8),
               ],
+              const _Title('Text Align'),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  for (final align in TextAlign.values)
+                    ChoiceChip(
+                      label: Text(align.name),
+                      selected: align == _textAlign,
+                      onSelected: (_) => setState(() => _textAlign = align),
+                    ),
+                ],
+              ),
+              const _Title('Character Duration'),
+              Slider(
+                value: _characterDuration.inMilliseconds / 1000.0,
+                min: 1,
+                max: 3,
+                divisions: 10,
+                onChanged: (e) => setState(() {
+                  _characterDuration = Duration(
+                    milliseconds: (e * 1000).toInt(),
+                  );
+                }),
+              ),
+              const _Title('Character Delay'),
+              Slider(
+                value: _characterDelay.inMilliseconds.toDouble(),
+                min: 100,
+                max: 3000,
+                divisions: 20,
+                onChanged: (e) => setState(() {
+                  _characterDelay = Duration(milliseconds: e.toInt());
+                }),
+              ),
             ],
           ),
         ),
