@@ -13,17 +13,30 @@ import 'index.dart';
 /// [onEnd] : see [AnimatedBouncingWidget.onEnd].
 /// [textAlign] : see [RichText.textAlign].
 class AnimatedBouncingText extends StatelessWidget {
+  /// Determines how the animation acts.
   final BouncingTextModes mode;
+
+  /// The text to animate. Each character is wrapped in an [AnimatedBouncingWidget].
   final String text;
+
+  /// The style applied to every character.
   final TextStyle textStyle;
+
+  /// Duration of the bouncing animation of a single character.
   final Duration characterDuration;
+
+  /// Delay between the animations of consecutive characters.
   final Duration characterDelay;
+
+  /// Called when the last character finishes its animation.
   final Function? onEnd;
+
+  /// How the text is aligned horizontally.
   final TextAlign textAlign;
 
   /// Constructor.
   const AnimatedBouncingText({
-    Key? key,
+    super.key,
     required this.text,
     required this.textStyle,
     this.characterDuration = const Duration(milliseconds: 1000),
@@ -31,7 +44,7 @@ class AnimatedBouncingText extends StatelessWidget {
     this.mode = BouncingTextModes.sequenceOneTime,
     this.onEnd,
     this.textAlign = TextAlign.start,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
